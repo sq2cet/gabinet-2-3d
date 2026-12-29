@@ -28,10 +28,10 @@ export const ROOM = {
   // offset = distance from points[wall] to the edge of the opening, along the wall.
   openings: [
     // Garden door as in the first office: 150 raw (→ 146), 90 opening + 60 fixed; raw sill 15 / height 226 above the
-    // slab → no threshold above the finished floor. The opening leaf is on the west side (62 from the corner), hinged
-    // at the west jamb (sketch).
+    // slab → no threshold above the finished floor. The opening leaf is on the east side (by the door-side pier), hinged
+    // at the east jamb, the fixed part by the west corner (owner: "drzwi odwrotnie" — the reverse of the first reading of the sketch).
     { id: 'okno', name: 'Drzwi balkonowe', type: 'window', wall: 0, offset: 62, width: 146, sill: 15, height: 226,
-      sashWidth: 88, sashSide: 'left' },
+      sashWidth: 88, sashSide: 'right' },
     // Door: 94 raw opening (407 − 313) in the corner with the south wall (→ 90); hinges on the corner side, opens into
     // the room (sketch); the same Porta door as in the other rooms
     { id: 'drzwi', name: 'Drzwi', type: 'door', wall: 1, offset: 313, width: 90, height: 207, hinge: 'end', swing: 'in' },
@@ -72,9 +72,10 @@ export const LAYOUT = [
   // secretary bookcase in black oak (owner's photos; size estimated from them) against the south wall, the office chair
   // from the first office (IKEA MARKUS) in front of it, clear of the open fall front
   { id: 'sekretarzyk', type: 'sekretarzyk', x: 75, y: 380.5, rot: 180 },
-  { id: 'krzeslo', type: 'markus', x: 75, y: 270, rot: 0 },
+  { id: 'krzeslo', type: 'markus', x: 75, y: 262, rot: 0 },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
-  { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 100 },
+  // chain halved by the owner (63 → 32 cm)
+  { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },
   // ---- sockets (box centre = elev + 4.25; raw heights from the photos minus the screed) ----
   // window wall, ~58 from the door-side corner: triple, ~47 raw
   { id: 'gn-1', type: 'gniazdo', x: 260, y: 1.1, rot: 0, elev: 25.75, krotnosc: 'potrojne' },

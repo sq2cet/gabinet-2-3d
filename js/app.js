@@ -38,7 +38,7 @@ const LEAVES = leafList(ROOM); // every openable leaf: { key, kind, label, def }
 const DOORS = ROOM.openings.filter(o => o.type === 'door'), DOORS_IN = DOORS.filter(o => !o.exterior); // panel: interior doors only
 const WINS = ROOM.openings.filter(o => o.type === 'window'), SIDE_CHOICE = WINS.length === 1 && !WINS[0].parts;
 const DEF = {
-  v: 1, // saved-state version (fix() migrates older ones)
+  v: 2, // saved-state version (fix() migrates older ones)
   walls: ROOM.walls.map(() => '#f1eee8'),
   wallTile: ROOM.finish?.wallTile || 'none', // tiles on all walls, or 'none' = paint (walls[] colours)
   floor: FLOORS[0].id,
@@ -67,6 +67,8 @@ function merge(base, add) {
 const HEX = /^#[0-9a-f]{6}$/i;
 const numOr = (v, d, lo = -Infinity, hi = Infinity) => (typeof v === 'number' && Number.isFinite(v)) ? Math.min(hi, Math.max(lo, v)) : d;
 function fix(s, ver = s.v) {
+  // v2: the garden-door sash moved to the east side; the lamp's chain halved (owner) — saved values give way to the new defaults
+  if ((Number(ver) || 0) < 2) { if (s.window) delete s.window.sashSide; if (s.layout?.lampa) delete s.layout.lampa.drop; }
   // walls: one color per wall; old dark palette → light equivalents
   const w = Array.isArray(s.walls) ? s.walls : [];
   s.walls = DEF.walls.map((d, i) => { const c = String(w[i] ?? d).toLowerCase(); return OLD_WALL[c] || (HEX.test(c) ? c : d); });
@@ -919,12 +921,12 @@ panel.innerHTML = [
     <b>Pomieszczenie:</b> ${esc(ROOM.note)}<br>
     <b>Wysokość ${H} cm</b> od gotowej podłogi. Wylewka z ogrzewaniem podłogowym ~${ROOM.screed} cm ponad stropem ze zdjęć — wysokości ze zdjęć przeliczone.<br>
     <b>Strony świata:</b> drzwi balkonowe na północ, jak w pierwszym gabinecie (właściciel); słońce liczone dla tego ustawienia — bezpośrednie słońce wpada tylko latem rano i wieczorem.<br>
-    <b>Drzwi balkonowe:</b> otwór 150 cm w murze (→ 146 po tynku), 62 cm od narożnika zachodniego: skrzydło 90 otwierane od strony narożnika, 60 stałe od strony drzwi — jak w pierwszym gabinecie; bez progu (surowy parapet 15 cm < wylewka). Szkic sumuje ścianę z oknem do 312 cm, a szerokość pokoju to 318 — właściciel: przyjąć 318 i okno 62 cm od rogu (filarek przy drzwiach 106). Za oknem taras Liderwood jak w pierwszym gabinecie: 2 m głębokości, szerokość 6 m (założenie).<br>
+    <b>Drzwi balkonowe:</b> otwór 150 cm w murze (→ 146 po tynku), 62 cm od narożnika zachodniego: skrzydło 90 otwierane od strony filarka przy drzwiach (zawiasy przy nim), 60 stałe od strony narożnika (właściciel); bez progu (surowy parapet 15 cm < wylewka). Szkic sumuje ścianę z oknem do 312 cm, a szerokość pokoju to 318 — właściciel: przyjąć 318 i okno 62 cm od rogu (filarek przy drzwiach 106). Za oknem taras Liderwood jak w pierwszym gabinecie: 2 m głębokości, szerokość 6 m (założenie).<br>
     <b>Drzwi:</b> otwór 94 cm w murze (407 − 313, → 90) w narożniku ze ścianą południową, zawiasy od narożnika, otwierane do pokoju (szkic); te same drzwi Porta co w innych pokojach. Grubości ścian wewnętrznych 25 cm i ściana zachodnia zewnętrzna — założenia.<br>
     <b>Elektryka (ze zdjęć budowy, wysokości liczone po warstwach bloczków ~25 cm i ich długości ~37,5 cm):</b> przy drzwiach, ~16 cm od ościeżnicy, dwie puszki jedna nad drugą — łącznik światła (~128 cm) i termostat ogrzewania podłogowego pod nim (~113 cm), jak w pierwszym gabinecie; na filarku przy oknie łącznik (~113 cm, światło zewnętrzne); potrójne gniazdko nisko na filarku przy oknie; pojedyncze gniazdka nisko na ścianie z drzwiami, południowej i zachodniej. Wysokości ze zdjęć są szacunkowe (±10 cm). Gniazdka można przesuwać. Wypust oświetleniowy na środku sufitu (założenie — na zdjęciu widać tylko rurkę biegnącą od ściany z drzwiami).<br>
-    <b>Lampa:</b> Savineo Edison RETRO Loft E27, duża: klosz Ø41,5 cm, czarny metal z białym wnętrzem, korpus z oprawką i kabłąkiem, łańcuch do 90 cm, podsufitka Ø10 × 2, wysokość maks. 135 cm (rysunek sprzedawcy; „35 cm” na rysunku to cała lampa od kabłąka do krawędzi klosza). Zwis ustawiany od 40 do 135 cm. Kształt klosza i oprawki z proporcji na zdjęciu.<br>
+    <b>Lampa:</b> Savineo Edison RETRO Loft E27, duża: klosz Ø41,5 cm, czarny metal z białym wnętrzem, korpus z oprawką i kabłąkiem, łańcuch do 90 cm, podsufitka Ø10 × 2, wysokość maks. 135 cm (rysunek sprzedawcy; „35 cm” na rysunku to cała lampa od kabłąka do krawędzi klosza). Zwis ustawiany od 40 do 135 cm; łańcuch skrócony o połowę (właściciel) — zwis 68 cm. Kształt klosza i oprawki z proporcji na zdjęciu.<br>
     <b>Szafka:</b> IKEA EKET, kombinacja z nóżkami 70 × 35 × 80 cm (393.880.00): szafka 70 × 35 × 70 z jedną półką na czterech nóżkach z litej brzozy (10 cm), ciemnoszara — bez drzwiczek (właściciel). Grubość płyt i rozstaw nóżek — założenia.<br>
-    <b>Sekretarzyk:</b> dąb bejcowany na czarno, z tej samej rodziny co regał w pierwszym gabinecie (zdjęcia właściciela). Wymiary nie były podane — szacunek ze zdjęć (grzbiety książek ~23 cm jako skala, korekta perspektywy): 115 × 45 × 196 cm, głębokość założona. Od dołu: nóżki, dwoje drzwiczek z brązowymi uchwytami i szyldami, klapa 55 cm otwierana do poziomu (blat na wysokości ~72 cm) z dwoma uchwytami i okrągłym szyldem, za nią przegródki na listy, dwie szufladki i szafeczka z zamkiem; nad klapą dwie szuflady, wyżej otwarta biblioteczka z jedną półką w zaokrąglonej ramie. Na zdjęciu lewa szuflada nie ma uchwytu — w modelu obie mają. Wysuwana deska pod klapą i podpórki klapy pominięte.<br>
+    <b>Sekretarzyk:</b> dąb bejcowany na czarno, z tej samej rodziny co regał w pierwszym gabinecie (zdjęcia właściciela). Wymiary nie były podane — szacunek ze zdjęć (grzbiety książek ~23 cm jako skala, korekta perspektywy): 115 × 45 × 196 cm, głębokość założona. Od dołu: nóżki, dwoje drzwiczek z brązowymi uchwytami i szyldami, klapa-skrzynka 55 × 14 cm (z dwoma uchwytami i okrągłym szyldem) otwierana do poziomu: leży na listwie, w środku przegródki na listy z wycięciami na palce, blat do pisania na wysokości ~86 cm, równo z dnem schowka; podpierają ją dwie skośne podpórki — dolne odcinki zaokrąglonych krawędzi boków, wychylane od nóżek (zdjęcie: podział boku ~78 cm), za nią przegródki na listy, dwie szufladki i szafeczka z zamkiem; nad klapą dwie szuflady, wyżej otwarta biblioteczka z jedną półką w zaokrąglonej ramie. Na zdjęciu lewa szuflada nie ma uchwytu — w modelu obie mają. Lewa część skrzynki uproszczona (bez osobnej deski).<br>
     <b>Fotel:</b> IKEA MARKUS, Vissle ciemnoszary — ten sam co w pierwszym gabinecie.<br>
     <b>Podłoga, drzwi, kolory:</b> te same wybory co w pierwszym gabinecie — panele winylowe Quick-Step Liv i Fuse, drzwi Porta, paleta ścian, kolory drzwi i podłóg.</div>
     <button class="chip" id="reset-all">Przywróć wszystkie ustawienia</button>`, false),

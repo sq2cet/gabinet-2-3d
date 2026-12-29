@@ -12,7 +12,8 @@ The user interface is in Polish.
 **Status:** room shell from the owner's sketch of the raw walls and construction photos: a north-facing garden door
 (90 opening + 60 fixed, no threshold) onto a terrace, the room door in the corner opposite, electrical boxes from the
 photos (switches and the floor-heating thermostat fixed, sockets movable). Furniture (all movable): a black-oak
-secretary bookcase (sized from the owner's photos), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
+secretary bookcase (sized from the owner's photos; its fall front is a 14 cm box with letter trays, held by two
+slanted supports that swing out of the sides' front edges), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
 MARKUS office chair from the first office and a Savineo loft pendant on the ceiling outlet.
 
 ## Running locally
