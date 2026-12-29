@@ -20,6 +20,10 @@ export default {
   id: 'sekretarzyk',
   name: 'Sekretarzyk z biblioteczką (czarny dąb)',
   dims: { w: SK.W, d: SK.D, h: SK.H },
+  // things on the open fall front (laptop): writing surface at 76 cm, from the carcass front 50 cm forward, between the
+  // sides; the fall front does not close while something lies on it
+  surface: 76,
+  top: { x0: -SK.W / 2 + 3.5, x1: SK.W / 2 - 3.5, z0: SK.D / 2 - 1, z1: SK.D / 2 + 49, joint: 'klapa', min: 90 },
   actions: [
     { key: 'klapa', label: 'Klapa (blat do pisania)', on: 'Otwórz', off: 'Zamknij' },
     { key: 'lewe', label: 'Lewe drzwi', on: 'Otwórz', off: 'Zamknij' },

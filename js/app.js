@@ -38,7 +38,7 @@ const LEAVES = leafList(ROOM); // every openable leaf: { key, kind, label, def }
 const DOORS = ROOM.openings.filter(o => o.type === 'door'), DOORS_IN = DOORS.filter(o => !o.exterior); // panel: interior doors only
 const WINS = ROOM.openings.filter(o => o.type === 'window'), SIDE_CHOICE = WINS.length === 1 && !WINS[0].parts;
 const DEF = {
-  v: 3, // saved-state version (fix() migrates older ones)
+  v: 4, // saved-state version (fix() migrates older ones)
   walls: ROOM.walls.map(() => '#f1eee8'),
   wallTile: ROOM.finish?.wallTile || 'none', // tiles on all walls, or 'none' = paint (walls[] colours)
   floor: FLOORS[0].id,
@@ -69,6 +69,8 @@ const numOr = (v, d, lo = -Infinity, hi = Infinity) => (typeof v === 'number' &&
 function fix(s, ver = s.v) {
   // v2: the garden-door sash moved to the east side; the lamp's chain halved (owner) — saved values give way to the new defaults
   // v3: the secretary got the bookcase's size (45 → 30 deep): a saved position moves 7.5 cm back, so it stays at its wall
+  // v4: a laptop lies on the open fall front — a saved closed fall front gives way to the new default (open)
+  if ((Number(ver) || 0) < 4) { const L = s.layout?.sekretarzyk; if (L?.joints) delete L.joints.klapa; }
   if ((Number(ver) || 0) < 3) { const L = s.layout?.sekretarzyk; if (L && typeof L.x === 'number' && typeof L.y === 'number') { const r = (L.rot || 0) * Math.PI / 180; L.x -= 7.5 * Math.sin(r); L.y -= 7.5 * Math.cos(r); } }
   if ((Number(ver) || 0) < 2) { if (s.window) delete s.window.sashSide; if (s.layout?.lampa) delete s.layout.lampa.drop; }
   // walls: one color per wall; old dark palette → light equivalents
@@ -425,8 +427,16 @@ function stepRetract(it, o, from, to) {
 }
 // Moves a joint to `to` the way its hinge asks for (swivel with auto-extension, retraction that straightens, two-way
 // checks, or the plain one-way stop)
+// def.top.joint: the joint that carries the top (secretary's fall front) — with something lying on it, it does not
+// close below top.min; returns the name of what lies there
+function heldBy(it, key) {
+  const t = it.def.top; if (t?.joint !== key) return null;
+  for (const o of items.values()) { const lo = lay(o.id); if (lo.parent === it.id && !lo.hidden) return o.def.name; }
+  return null;
+}
 function moveJoint(it, o, to) {
   const h = o.userData.hinge, from = jointVal(it, o);
+  if (to < it.def.top?.min && from >= it.def.top.min && heldBy(it, h.key)) to = it.def.top.min;
   if (h.turn && h.extend) return stepTurn(it, o, from, to);
   if (h.untwist) {
     const v = stepRetract(it, o, from, to);
@@ -456,8 +466,9 @@ function clampPos(id, l) {
   const hx = (c * def.dims.w + s * def.dims.d) / 2, hy = (s * def.dims.w + c * def.dims.d) / 2;
   const cl = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
   if (l.parent) {
-    const p = items.get(l.parent).def.dims;
-    l.x = cl(l.x || 0, -p.w / 2 + hx, p.w / 2 - hx); l.z = cl(l.z || 0, -p.d / 2 + hy, p.d / 2 - hy);
+    // def.top: the usable top in the parent's frame (the secretary's open fall front reaches out in front of its body)
+    const pd = items.get(l.parent).def, t = pd.top || { x0: -pd.dims.w / 2, x1: pd.dims.w / 2, z0: -pd.dims.d / 2, z1: pd.dims.d / 2 };
+    l.x = cl(l.x || 0, t.x0 + hx, t.x1 - hx); l.z = cl(l.z || 0, t.z0 + hy, t.z1 - hy);
   } else {
     l.x = cl(l.x, RB.x0 + hx, RB.x1 - hx); l.y = cl(l.y, RB.y0 + hy, RB.y1 - hy);
     if (def.wall) l.elev = cl(l.elev || 0, 0, H - def.dims.h);
@@ -931,6 +942,7 @@ panel.innerHTML = [
     <b>Sekretarzyk:</b> dąb bejcowany na czarno, z tej samej rodziny co regał w pierwszym gabinecie (zdjęcia właściciela). Wymiary: 100 × 30 × 180 cm — tak jak regał obok (właściciel); wysokości części w proporcjach ze zdjęć. Od dołu: nóżki, dwoje drzwiczek z brązowymi uchwytami i szyldami, klapa-skrzynka 50 × 10 cm (z dwoma uchwytami i okrągłym szyldem) otwierana do poziomu: leży na listwie, w środku przegródki na listy z wycięciami na palce, blat do pisania na wysokości ~76 cm, równo z dnem schowka; podpierają ją dwie skośne podpórki — dolne odcinki zaokrąglonych krawędzi boków, wychylane od nóżek (zdjęcie: podział boku tuż nad dołem klapy), za nią przegródki na listy, dwie szufladki i szafeczka z zamkiem; nad klapą dwie szuflady, wyżej otwarta biblioteczka z jedną półką w zaokrąglonej ramie. Na zdjęciu lewa szuflada nie ma uchwytu — w modelu obie mają. Lewa część skrzynki uproszczona (bez osobnej deski).<br>
     <b>Regał z szafką:</b> ten sam co w pierwszym gabinecie (właściciel): czarny dąb, 100 × 30 × 180 cm, dwoje drzwiczek z brązowymi uchwytami i szyldami, w środku dwie półki; wyżej otwarta wnęka z dwiema półkami — bez przesuwanych szyb (właściciel). Stoi na ścianie z drzwiami, między narożnikiem przy oknie a łącznikami.<br>
     <b>Fotel:</b> IKEA MARKUS, Vissle ciemnoszary — ten sam co w pierwszym gabinecie.<br>
+    <b>Laptop:</b> MacBook Pro 16" z pierwszego gabinetu, na otwartej klapie sekretarzyka (blat 76 cm); dopóki na niej leży, klapa się nie zamyka.<br>
     <b>Podłoga, drzwi, kolory:</b> te same wybory co w pierwszym gabinecie — panele winylowe Quick-Step Liv i Fuse, drzwi Porta, paleta ścian, kolory drzwi i podłóg.</div>
     <button class="chip" id="reset-all">Przywróć wszystkie ustawienia</button>`, false),
 ].join('');
@@ -1100,7 +1112,7 @@ panel.addEventListener('click', e => {
       storeJoint(it.id, k, stepJoint(it, r, rh.check ? jointObj(it, rh.check) : r, jointVal(it, r), 0));
     }
     const v = moveJoint(it, o, to); storeJoint(it.id, h.key, v); linkJoints(it, h.key); fitDoor();
-    lastBlock = v < to ? (jointBlocked(it, (setJoint(o, v + 1), o)) || '') : ''; setJoint(o, v);
+    lastBlock = v < to ? (jointBlocked(it, (setJoint(o, v + 1), o)) || '') : v > to ? `${heldBy(it, h.key)} (leży na blacie)` : ''; setJoint(o, v);
     renderSel(true); save(); return;
   }
   if (b.dataset.pk) { pressItem(selected, b.dataset.pk); return; }

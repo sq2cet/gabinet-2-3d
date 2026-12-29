@@ -15,7 +15,7 @@ photos (switches and the floor-heating thermostat fixed, sockets movable). Furni
 secretary bookcase (the bookcase's size, 100 × 30 × 180; its fall front is a 10 cm box with letter trays, held by two
 slanted supports that swing out of the sides' front edges), a second bookcase with a cabinet as in the first office (black oak; here without the
 sliding glass in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
-MARKUS office chair from the first office and a Savineo loft pendant on the ceiling outlet.
+MARKUS office chair from the first office, the first office's MacBook Pro 16 on the secretary's open fall front and a Savineo loft pendant on the ceiling outlet.
 
 ## Running locally
 
@@ -131,6 +131,7 @@ assets/taras/           terrace decking textures (Liderwood)
 - IKEA EKET cabinet combination with legs 70 × 35 × 80 (393.880.00): ikea.com/pl (one 70 × 35 × 70 cabinet with one
   shelf, solid birch legs); doors left off at the owner's request; panel thickness and leg inset assumed.
 - IKEA MARKUS office chair: the manufacturer's drawing (as in gabinet-3d).
+- MacBook Pro 16" M3 (`js/furniture/sprzet.js`, copied from gabinet-3d with the Dell monitor and the keyboard, which stay in the catalog): Apple's specifications. It lies on the secretary's open fall front (`surface: 76`, `top` = the usable area in front of the carcass); while something lies there the fall front does not close.
 - Savineo Edison RETRO Loft E27 large pendant: the seller's dimension drawing (shade Ø41.5, chain up to 90 cm, canopy
   Ø10 × 2, max 135 cm); the shade profile and the holder housing traced from the product photo.
 - Floors: Quick-Step Liv and Fuse vinyl, built from the manufacturer's sample photos (as in gabinet-3d).

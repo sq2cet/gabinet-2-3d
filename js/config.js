@@ -71,7 +71,9 @@ export const LAYOUT = [
   { id: 'eket', type: 'eket-70-nogi', x: 17.5, y: 200, rot: 90 },
   // secretary bookcase in black oak (owner's photos; the same size as the bookcase, owner) against the south wall, the office chair
   // from the first office (IKEA MARKUS) in front of it, clear of the open fall front
-  { id: 'sekretarzyk', type: 'sekretarzyk', x: 75, y: 388, rot: 180 },
+  { id: 'sekretarzyk', type: 'sekretarzyk', x: 75, y: 388, rot: 180, joints: { klapa: 90 } },
+  // MacBook Pro 16 from the first office on the open fall front: x, z relative to the secretary's centre (z > 0 = forward)
+  { id: 'macbook', type: 'macbook-pro-16', parent: 'sekretarzyk', x: 0, z: 34, rot: 0 },
   { id: 'krzeslo', type: 'markus', x: 75, y: 280, rot: 0 },
   // bookcase with a cabinet in black oak, the same as in the first office (owner: a second one here), on the door
   // wall between the window corner and the switch column
