@@ -1,21 +1,21 @@
 // Secretary bookcase (sekretarzyk) — oak stained black, the same family as the bookcase with a cabinet in the first
 // office (black oak, rounded mouldings, bronze bail pulls with shell back plates, keyhole escutcheons).
-// Owner's photos (closed / open). No dimensions given: the size is estimated from the photos — book spines in the niche
-// (~23 cm) for the scale, the converging verticals corrected — 115 × 45 × 196 cm (W × D × H); depth assumed.
-// Heights from the floor: feet 13, base moulding to 18.5, two doors 18.5…68, rail, fall front 72…126.5, two drawers
-// 128…142, rounded ledge 142…147, open niche with one shelf (~170), crown 192…196.
-// The fall front is a 14 cm deep box (open photo): its outer face, a writing board on the inside and letter trays with
-// curved finger cut-outs between them (right part; the left part open). It pivots on its outer bottom edge and lies on
-// the rail when open, so the writing surface is ~86 cm high, level with the compartment floor behind it. Two slanted
-// supports hold it: the lower parts of the sides' rounded front edges (closed photo: split at ~78 cm) swing out from
-// their foot pivots as the box comes down.
+// Owner's photos (closed / open). Size: the same as the bookcase beside it (owner) — 100 × 30 × 180 cm (W × D × H); the
+// heights keep the proportions read from the photos (converging verticals corrected): feet 12, base moulding to 17, two
+// doors 17…62.5, rail, fall front 66…116, two drawers 117.6…130.3, rounded ledge to 134.7, open niche with one shelf,
+// crown 176…180.
+// The fall front is a box (open photo; 10 cm deep to fit the 30 cm carcass): its outer face, a writing board on the
+// inside and letter trays with curved finger cut-outs between them (right part; the left part open). It pivots on its
+// outer bottom edge and lies on the rail when open, so the writing surface is ~76 cm high, level with the compartment
+// floor behind it. Two slanted supports hold it: the lower parts of the sides' rounded front edges (closed photo: split
+// a little above the fall front's bottom) swing out from their foot pivots as the box comes down.
 // Behind the fall front: a pigeonhole rack (left), two small drawers (middle) and a small cupboard with a lock (right).
 // Everything opens: doors, drawers, the fall front (down to horizontal), the small drawers and the cupboard door.
 import * as THREE from 'three';
 import { CM, joint, shadows } from './common.js';
 import { mats, box, rod, shellPull, escutcheon, frame, drawer } from './dab.js';
 
-const SK = { W: 115, D: 45, H: 196 };
+const SK = { W: 100, D: 30, H: 180 };
 export default {
   id: 'sekretarzyk',
   name: 'Sekretarzyk z biblioteczką (czarny dąb)',
@@ -29,7 +29,7 @@ export default {
   ],
   build() {
     const m = mats(), g = new THREE.Group(), { W, D, H } = SK, hw = W / 2, F = D / 2, S = 3.5;
-    const foot = 13, base1 = 18.5, door1 = 68, flap0 = 72, flap1 = 126.5, BD = 14, wr = flap0 + BD, SUP = 78, drw0 = 128.2, drw1 = 142, ledge = 146.7, crown0 = 191.6;
+    const foot = 12, base1 = 17, door1 = 62.5, flap0 = 66, flap1 = 116, BD = 10, wr = flap0 + BD, SUP = 72, drw0 = 117.6, drw1 = 130.3, ledge = 134.7, crown0 = 176;
     const xi0 = -hw + S, xi1 = hw - S, iw = xi1 - xi0; // inner faces of the sides
 
     // feet — square blocks under the corners, slightly set in
@@ -47,14 +47,14 @@ export default {
     box(g, W + 1.2, H - crown0, D + 1.5, 0, (crown0 + H) / 2, 0.6, m.wood, { r: 2, along: 'u' });
 
     // ---- lower cupboard: two doors with vertical pulls and escutcheons by the meeting edges; one shelf inside
-    box(g, iw, 1.8, D - 6, 0, 43, -2, m.wood, { r: 0.3, along: 'u' });
+    box(g, iw, 1.8, D - 6, 0, (base1 + door1) / 2, -2, m.wood, { r: 0.3, along: 'u' });
     const dy0 = base1 + 0.4, dy1 = door1 - 0.4, dw = (iw - 0.6) / 2 - 0.3, dh = dy1 - dy0, dyc = (dy0 + dy1) / 2, dz = F - 0.8;
     for (const s of [-1, 1]) {
       const hx = s * (iw / 2 - 0.3);
       const door = joint(g, hx, dyc, dz, { key: s < 0 ? 'lewe' : 'prawe', dir: -s, s: 1, max: 105 });
       box(door, dw, dh, 2, -s * dw / 2, 0, -1, m.wood, { r: 0.4 });
-      escutcheon(door, -s * dw + s * 3.6, 41 - dyc, 0, m);
-      shellPull(door, -s * dw + s * 7, 41 - dyc, 0, 5.5, true, m.bronze);
+      escutcheon(door, -s * dw + s * 3.6, 37.5 - dyc, 0, m);
+      shellPull(door, -s * dw + s * 7, 37.5 - dyc, 0, 5.5, true, m.bronze);
       for (const hy of [dy1 - 8, dy0 + 8]) box(g, 1.2, 5, 0.3, hx, hy, dz + 0.15, m.bronze); // hinge knuckles
     }
     // rail between the doors and the fall front, worn on the edge
@@ -62,21 +62,22 @@ export default {
     rod(g, iw, 0.9, 0, flap0 - 0.9, F - 1.6, 'x', m.worn);
 
     // ---- writing compartment behind the fall front
-    const zb = -F + 1, cz = zb + 12;
+    const zb = -F + 1, cz = zb + 8; // interior parts 16 deep, from the back to cz + 8
     box(g, iw, 1.6, F - 0.8 - BD + F - 1, 0, wr - 0.8, (-F + 1 + F - 0.8 - BD) / 2, m.wood); // compartment floor, level with the open writing board
     box(g, iw, BD, 1.6, 0, flap0 + BD / 2, F - 0.8 - BD - 0.8, m.wood); // its front, seen above the rail when the box is down
     // pigeonhole rack (left): two rows of slots
-    const px0 = xi0 + 0.5, px1 = -6, pr = [94, 108.5, 123];
-    for (const y of pr) box(g, px1 - px0, 0.8, 22, (px0 + px1) / 2, y, cz - 1, m.inner);
-    for (let k = 0; k <= 7; k++) { const x = px0 + (px1 - px0) * k / 7; for (let r = 0; r < 2; r++) box(g, 0.6, pr[r + 1] - pr[r] - 0.8, 20, x, (pr[r] + pr[r + 1]) / 2, cz - 2, m.inner); }
+    const px0 = xi0 + 0.5, px1 = -4, pr = [wr + 4, (wr + flap1 - 2) / 2, flap1 - 6];
+    for (const y of pr) box(g, px1 - px0, 0.8, 15, (px0 + px1) / 2, y, cz - 0.5, m.inner);
+    for (let k = 0; k <= 7; k++) { const x = px0 + (px1 - px0) * k / 7; for (let r = 0; r < 2; r++) box(g, 0.6, pr[r + 1] - pr[r] - 0.8, 14, x, (pr[r] + pr[r + 1]) / 2, cz - 1, m.inner); }
     // two small drawers (middle) with brass knobs
-    const sx0 = -5, sx1 = 22, sdw = sx1 - sx0;
-    box(g, 0.8, 29, 24, sx0 - 0.4, 108.5, cz, m.inner); box(g, 0.8, 29, 24, sx1 + 0.4, 108.5, cz, m.inner); box(g, sdw, 0.8, 24, (sx0 + sx1) / 2, 94, cz, m.inner);
-    [['szufladka-dolna', 94.5], ['szufladka-gorna', 108.7]].forEach(([key, y0]) => drawer(g, key, (sx0 + sx1) / 2, y0, sdw - 0.4, 13.6, 22, cz + 12, 18, m, j => {
-      const k = new THREE.Mesh(new THREE.SphereGeometry(0.9 * CM, 14, 10), m.brass); k.scale.z = 0.7; k.position.set((sx0 + sx1) / 2 * CM, (y0 + 6.8) * CM, (cz + 12.4) * CM); j.add(k);
+    const sx0 = -3, sx1 = 19, sdw = sx1 - sx0, sh = (pr[2] - pr[0]) / 2 - 0.7;
+    for (const x of [sx0 - 0.4, sx1 + 0.4]) box(g, 0.8, pr[2] - pr[0], 15, x, (pr[0] + pr[2]) / 2, cz - 0.5, m.inner);
+    box(g, sdw, 0.8, 15, (sx0 + sx1) / 2, pr[0], cz - 0.5, m.inner);
+    [['szufladka-dolna', pr[0] + 0.5], ['szufladka-gorna', pr[0] + sh + 1.1]].forEach(([key, y0]) => drawer(g, key, (sx0 + sx1) / 2, y0, sdw - 0.4, sh, 14, cz + 8, 12, m, j => {
+      const k = new THREE.Mesh(new THREE.SphereGeometry(0.9 * CM, 14, 10), m.brass); k.scale.z = 0.7; k.position.set((sx0 + sx1) / 2 * CM, (y0 + sh / 2) * CM, (cz + 8.4) * CM); j.add(k);
     }));
     // small cupboard (right) with a door hinged on the right and a lock on its free edge
-    const cx0 = sx1 + 1.2, cx1 = xi1 - 0.3, cdz = cz + 12.2;
+    const cx0 = sx1 + 1.2, cx1 = xi1 - 0.3, cdz = cz + 8.2;
     const cd = joint(g, cx1, (wr + flap1) / 2, cdz, { key: 'drzwiczki', dir: -1, s: 1, max: 100 });
     box(cd, cx1 - cx0, flap1 - wr - 1.2, 1.6, -(cx1 - cx0) / 2, 0, -0.8, m.wood, { r: 0.3 });
     escutcheon(cd, -(cx1 - cx0) + 2.2, 4, 0, m);
@@ -108,7 +109,7 @@ export default {
       const tg = new THREE.ExtrudeGeometry(sh, { depth: 0.6 * CM, bevelEnabled: false }); tg.translate(0, 0, -0.3 * CM);
       const tray = new THREE.Mesh(tg, m.inner); tray.position.set(xc * CM, 1.6 * CM, inZ * CM); flap.add(tray);
     }
-    for (const sx of [-1, 1]) shellPull(flap, sx * 25, fh - 5.5, 0, 5.5, false, m.bronze);
+    for (const sx of [-1, 1]) shellPull(flap, sx * 21, fh - 5.5, 0, 5.5, false, m.bronze);
     escutcheon(flap, 0, fh - 4, 0, m, true);
     // slanted supports: the lower parts of the sides' rounded front edges, pivoting at their feet (base1); fully out they
     // touch the underside of the box on the rail (y flap0)
@@ -125,13 +126,13 @@ export default {
     const dwW = iw / 2 - 1.4, dhh = drw1 - drw0 - 0.6;
     for (const s of [-1, 1]) {
       const x = s * (dwW / 2 + 1.1);
-      drawer(g, s < 0 ? 'szuflada-lewa' : 'szuflada-prawa', x, drw0 + 0.3, dwW, dhh, D - 6, F - 0.8, 32, m, j => shellPull(j, x, drw0 + 0.3 + dhh / 2, F - 0.8, 6, false, m.bronze));
+      drawer(g, s < 0 ? 'szuflada-lewa' : 'szuflada-prawa', x, drw0 + 0.3, dwW, dhh, D - 6, F - 0.8, 20, m, j => shellPull(j, x, drw0 + 0.3 + dhh / 2, F - 0.8, 6, false, m.bronze));
     }
 
     // ---- ledge (rounded, protruding) and the open niche with one shelf, framed by a rounded moulding
     box(g, W - 2 * S + 0.4, ledge - drw1, D + 1.4, 0, (drw1 + ledge) / 2, 0.7, m.wood, { r: 1.6, along: 'u' });
     rod(g, W - 2 * S, 1.5, 0, (drw1 + ledge) / 2, F + 1.2, 'x', m.worn);
-    box(g, iw, 2, D - 5, 0, 169.5, -2.5, m.wood, { r: 0.4, along: 'u' });
+    box(g, iw, 2, D - 5, 0, (ledge + crown0) / 2, -2.5, m.wood, { r: 0.4, along: 'u' });
     frame(g, 0, (ledge + crown0) / 2, W - 0.4, crown0 - ledge, 3.6, 2.6, F - 0.3, m.wood, 1.2);
     return shadows(g);
   },
