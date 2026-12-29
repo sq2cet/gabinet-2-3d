@@ -16,6 +16,8 @@ secretary bookcase (the bookcase's size, 100 × 30 × 180; its fall front is a 1
 slanted supports that swing out of the sides' front edges), a second bookcase with a cabinet as in the first office (black oak; here without the
 sliding glass in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
 MARKUS office chair from the first office, the first office's MacBook Pro 16 on the secretary's open fall front and a Savineo loft pendant on the ceiling outlet.
+The default layout is the owner's: the EKET in the window-side corner of the door wall, the secretary and the
+bookcase along the door wall, the chair at the open fall front.
 
 ## Running locally
 

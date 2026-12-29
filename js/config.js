@@ -65,19 +65,23 @@ for (const e of ROOM.electrical) if (!e.ceiling && !e.fin) e.h -= ROOM.screed; /
 
 // Furniture layout (drag with the mouse): x, y = base centre on the plan (cm),
 // rot = rotation in degrees (0 = furniture front faces down the plan), elev = mounting height (cm).
+// Owner's layout (exported from the app, 2026-12-29): EKET in the window-side corner of the door wall, the secretary
+// beside it on the door wall with the bookcase next to it, the chair turned towards the open fall front.
 export const LAYOUT = [
   // IKEA EKET cabinet 70 × 35 × 70 on wooden legs (combination 393.880.00, 70 × 35 × 80), dark grey, without the
-  // doors (owner): open, one shelf; against the west wall (owner positions it)
-  { id: 'eket', type: 'eket-70-nogi', x: 17.5, y: 200, rot: 90 },
-  // secretary bookcase in black oak (owner's photos; the same size as the bookcase, owner) against the south wall, the office chair
-  // from the first office (IKEA MARKUS) in front of it, clear of the open fall front
-  { id: 'sekretarzyk', type: 'sekretarzyk', x: 75, y: 388, rot: 180, joints: { klapa: 90 } },
+  // doors (owner): open, one shelf; against the window wall in the north-east corner
+  { id: 'eket', type: 'eket-70-nogi', x: 279, y: 21.3, rot: 0 },
+  // secretary bookcase in black oak (owner's photos; the same size as the bookcase, owner) on the door wall; its open
+  // writing surface is flush with the EKET top (80 cm). The fall front is open by default: the export lists only the
+  // joints the owner moved, and the laptop lies on the fall front
+  { id: 'sekretarzyk', type: 'sekretarzyk', x: 299, y: 89.9, rot: -90, joints: { klapa: 90, prawe: 0, 'szuflada-prawa': 0, lewe: 0 } },
   // MacBook Pro 16 from the first office on the open fall front: x, z relative to the secretary's centre (z > 0 = forward)
   { id: 'macbook', type: 'macbook-pro-16', parent: 'sekretarzyk', x: 0, z: 34, rot: 0 },
-  { id: 'krzeslo', type: 'markus', x: 75, y: 280, rot: 0 },
+  // office chair from the first office (IKEA MARKUS), facing the secretary
+  { id: 'krzeslo', type: 'markus', x: 197.4, y: 108.5, rot: 85 },
   // bookcase with a cabinet in black oak, the same as in the first office (owner: a second one here), on the door
-  // wall between the window corner and the switch column
-  { id: 'regal', type: 'regal', x: 299, y: 150, rot: -90 },
+  // wall next to the secretary
+  { id: 'regal', type: 'regal', x: 299, y: 190.5, rot: -90 },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
   // chain halved by the owner (63 → 32 cm)
   { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },

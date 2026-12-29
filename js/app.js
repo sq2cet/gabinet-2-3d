@@ -600,10 +600,11 @@ applyAll();
 const P = (x, y, z) => new THREE.Vector3(x * CM, y * CM, z * CM);
 const W = RB.x1, D = RB.y1;
 const VIEWS = {
-  // second office (plan cm): the corner view comes in over the door corner towards the garden door and the west wall;
-  // the opposite one from outside the window wall (cut away) towards the secretary and the door
-  naroznik: () => [P(420, 330, 500), P(110, 40, 130)],
-  tyl: () => [P(250, 300, -170), P(130, 60, 300)],
+  // second office (plan cm; owner's layout — the furniture stands on the door wall): the corner view comes in over the
+  // south-west corner towards the garden door and the furniture; the opposite one from outside the west wall (cut away)
+  // straight at the secretary, the bookcase and the door
+  naroznik: () => [P(-110, 330, 500), P(220, 60, 120)],
+  tyl: () => [P(-190, 260, 160), P(250, 70, 140)],
   gora: () => [C.clone().add(new THREE.Vector3(0, 8.5, 0.02)), C.clone()],
 };
 let tween = null;
