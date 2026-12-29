@@ -13,8 +13,8 @@ The user interface is in Polish.
 (90 opening + 60 fixed, no threshold) onto a terrace, the room door in the corner opposite, electrical boxes from the
 photos (switches and the floor-heating thermostat fixed, sockets movable). Furniture (all movable): a black-oak
 secretary bookcase (the bookcase's size, 100 × 30 × 180; its fall front is a 10 cm box with letter trays, held by two
-slanted supports that swing out of the sides' front edges), a second bookcase with a cabinet as in the first office (black oak, sliding glass
-in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
+slanted supports that swing out of the sides' front edges), a second bookcase with a cabinet as in the first office (black oak; here without the
+sliding glass in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
 MARKUS office chair from the first office and a Savineo loft pendant on the ceiling outlet.
 
 ## Running locally
@@ -126,7 +126,7 @@ assets/taras/           terrace decking textures (Liderwood)
 - Secretary bookcase: the owner's photos (closed and open); no dimensions given — 100 × 30 × 180 cm, the same as the bookcase
   beside it (owner); the heights of its parts keep the proportions read from the photos. Same materials and hardware
   as the first office's bookcase (black stained oak, bronze bail pulls, keyhole escutcheons).
-- Bookcase with a cabinet: the first office's piece, ported unchanged (gabinet-3d: 100 × 30 × 180, heights measured on
+- Bookcase with a cabinet: the first office's piece without its sliding glass (gabinet-3d: 100 × 30 × 180, heights measured on
   the owner's photo). The black-oak texture and hardware helpers live in `js/furniture/dab.js`.
 - IKEA EKET cabinet combination with legs 70 × 35 × 80 (393.880.00): ikea.com/pl (one 70 × 35 × 70 cabinet with one
   shelf, solid birch legs); doors left off at the owner's request; panel thickness and leg inset assumed.

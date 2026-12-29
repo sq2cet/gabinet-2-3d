@@ -1,10 +1,10 @@
 // Bookcase with cabinet — oak stained black. 100 × 30 × 180 cm (W × D × H). The same piece as in the first office
-// (gabinet-3d, ported unchanged): a second one for this room (owner).
+// (gabinet-3d): a second one for this room (owner), without the sliding glass in the upper niche (owner).
 // Heights measured on the photo with perspective correction (converging verticals):
 // feet 10, cabinet top 91, shelves 121 and 146, upper niche opening up to 175.
 import * as THREE from 'three';
 import { shadows, joint } from './common.js';
-import { mats, box, rod, frame, bailPull, escutcheon, slidingGlass } from './dab.js';
+import { mats, box, rod, frame, bailPull, escutcheon } from './dab.js';
 
 export default {
   id: 'regal',
@@ -56,8 +56,7 @@ export default {
     const in0 = foot + 2.5, in1 = ledge - 3, sp = (in1 - in0) / 3;
     for (const k of [1, 2]) box(g, w - 2 * S, 1.8, d - 6, 0, in0 + k * sp - 0.9, -2, m.wood, { r: 0.3, along: 'u' });
 
-    // two sliding glass panes in the upper niche, slightly overlapping (back — left, front — right)
-    slidingGlass(g, -W + S, W - S, ledge + 0.1, top - 0.3, F - 1.5, m);
+    // (the first office's sliding glass panes in the upper niche are left out here — owner: an open niche)
     return shadows(g);
   },
 };
