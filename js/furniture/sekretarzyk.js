@@ -2,11 +2,11 @@
 // office (black oak, rounded mouldings, bronze bail pulls with shell back plates, keyhole escutcheons).
 // Owner's photos (closed / open). Size: the same as the bookcase beside it (owner) — 100 × 30 × 180 cm (W × D × H); the
 // heights keep the proportions read from the photos (converging verticals corrected): feet 12, base moulding to 17, two
-// doors 17…62.5, rail, fall front 66…116, two drawers 117.6…130.3, rounded ledge to 134.7, open niche with one shelf,
+// doors 17…66.5, rail, fall front 70…120, two drawers 121.6…134.3, rounded ledge to 138.7, open niche with one shelf,
 // crown 176…180.
 // The fall front is a box (open photo; 10 cm deep to fit the 30 cm carcass): its outer face, a writing board on the
 // inside and letter trays with curved finger cut-outs between them (right part; the left part open). It pivots on its
-// outer bottom edge and lies on the rail when open, so the writing surface is ~76 cm high, level with the compartment
+// outer bottom edge and lies on the rail when open, so the writing surface is 80 cm high (owner: flush with the EKET top), level with the compartment
 // floor behind it. Two slanted supports hold it: the lower parts of the sides' rounded front edges (closed photo: split
 // a little above the fall front's bottom) swing out from their foot pivots as the box comes down.
 // Behind the fall front: a pigeonhole rack (left), two small drawers (middle) and a small cupboard with a lock (right).
@@ -20,9 +20,9 @@ export default {
   id: 'sekretarzyk',
   name: 'Sekretarzyk z biblioteczką (czarny dąb)',
   dims: { w: SK.W, d: SK.D, h: SK.H },
-  // things on the open fall front (laptop): writing surface at 76 cm, from the carcass front 50 cm forward, between the
+  // things on the open fall front (laptop): writing surface at 80 cm, from the carcass front 50 cm forward, between the
   // sides; the fall front does not close while something lies on it
-  surface: 76,
+  surface: 80,
   top: { x0: -SK.W / 2 + 3.5, x1: SK.W / 2 - 3.5, z0: SK.D / 2 - 1, z1: SK.D / 2 + 49, joint: 'klapa', min: 90 },
   actions: [
     { key: 'klapa', label: 'Klapa (blat do pisania)', on: 'Otwórz', off: 'Zamknij' },
@@ -33,7 +33,7 @@ export default {
   ],
   build() {
     const m = mats(), g = new THREE.Group(), { W, D, H } = SK, hw = W / 2, F = D / 2, S = 3.5;
-    const foot = 12, base1 = 17, door1 = 62.5, flap0 = 66, flap1 = 116, BD = 10, wr = flap0 + BD, SUP = 72, drw0 = 117.6, drw1 = 130.3, ledge = 134.7, crown0 = 176;
+    const foot = 12, base1 = 17, door1 = 66.5, flap0 = 70, flap1 = 120, BD = 10, wr = flap0 + BD, SUP = 76, drw0 = 121.6, drw1 = 134.3, ledge = 138.7, crown0 = 176;
     const xi0 = -hw + S, xi1 = hw - S, iw = xi1 - xi0; // inner faces of the sides
 
     // feet — square blocks under the corners, slightly set in
@@ -57,8 +57,8 @@ export default {
       const hx = s * (iw / 2 - 0.3);
       const door = joint(g, hx, dyc, dz, { key: s < 0 ? 'lewe' : 'prawe', dir: -s, s: 1, max: 105 });
       box(door, dw, dh, 2, -s * dw / 2, 0, -1, m.wood, { r: 0.4 });
-      escutcheon(door, -s * dw + s * 3.6, 37.5 - dyc, 0, m);
-      shellPull(door, -s * dw + s * 7, 37.5 - dyc, 0, 5.5, true, m.bronze);
+      escutcheon(door, -s * dw + s * 3.6, 39.5 - dyc, 0, m);
+      shellPull(door, -s * dw + s * 7, 39.5 - dyc, 0, 5.5, true, m.bronze);
       for (const hy of [dy1 - 8, dy0 + 8]) box(g, 1.2, 5, 0.3, hx, hy, dz + 0.15, m.bronze); // hinge knuckles
     }
     // rail between the doors and the fall front, worn on the edge
