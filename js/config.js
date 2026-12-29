@@ -73,6 +73,9 @@ export const LAYOUT = [
   // from the first office (IKEA MARKUS) in front of it, clear of the open fall front
   { id: 'sekretarzyk', type: 'sekretarzyk', x: 75, y: 380.5, rot: 180 },
   { id: 'krzeslo', type: 'markus', x: 75, y: 262, rot: 0 },
+  // bookcase with a cabinet in black oak, the same as in the first office (owner: a second one here), on the door
+  // wall between the window corner and the switch column
+  { id: 'regal', type: 'regal', x: 299, y: 150, rot: -90 },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
   // chain halved by the owner (63 → 32 cm)
   { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },
