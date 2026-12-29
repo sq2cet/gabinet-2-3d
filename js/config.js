@@ -28,10 +28,10 @@ export const ROOM = {
   // offset = distance from points[wall] to the edge of the opening, along the wall.
   openings: [
     // Garden door as in the first office: 150 raw (→ 146), 90 opening + 60 fixed; raw sill 15 / height 226 above the
-    // slab → no threshold above the finished floor. The opening leaf is on the east side (by the door-side pier), hinged
-    // at the east jamb, the fixed part by the west corner (owner: "drzwi odwrotnie" — the reverse of the first reading of the sketch).
+    // slab → no threshold above the finished floor. Owner: the fixed part on the right (east, seen from inside), the
+    // opening leaf on the left (west), hinged at the west jamb so it opens to the left.
     { id: 'okno', name: 'Drzwi balkonowe', type: 'window', wall: 0, offset: 62, width: 146, sill: 15, height: 226,
-      sashWidth: 88, sashSide: 'right' },
+      sashWidth: 88, sashSide: 'left' },
     // Door: 94 raw opening (407 − 313) in the corner with the south wall (→ 90); hinges on the corner side, opens into
     // the room (sketch); the same Porta door as in the other rooms
     { id: 'drzwi', name: 'Drzwi', type: 'door', wall: 1, offset: 313, width: 90, height: 207, hinge: 'end', swing: 'in' },

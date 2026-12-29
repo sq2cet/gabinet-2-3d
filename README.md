@@ -122,7 +122,8 @@ assets/taras/           terrace decking textures (Liderwood)
   insulation). Installation boxes from construction photos, heights estimated by counting block courses (~25 cm) and
   block lengths (~37.5 cm), minus ~17 cm of screed. The ceiling outlet position is assumed (room centre).
 - Garden door and terrace: as in [gabinet-3d](https://github.com/sq2cet/gabinet-3d) (150 raw, 90 + 60; terrace 2 m
-  deep per the owner, 6 m wide assumed).
+  deep per the owner, 6 m wide assumed). Seen from inside (owner): the opening leaf on the left, hinged at the
+  west jamb and opening to the left, the fixed part on the right.
 - Secretary bookcase: the owner's photos (closed and open); no dimensions given — 100 × 30 × 180 cm, the same as the bookcase
   beside it (owner); the heights of its parts keep the proportions read from the photos. Same materials and hardware
   as the first office's bookcase (black stained oak, bronze bail pulls, keyhole escutcheons).

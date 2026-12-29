@@ -38,7 +38,7 @@ const LEAVES = leafList(ROOM); // every openable leaf: { key, kind, label, def }
 const DOORS = ROOM.openings.filter(o => o.type === 'door'), DOORS_IN = DOORS.filter(o => !o.exterior); // panel: interior doors only
 const WINS = ROOM.openings.filter(o => o.type === 'window'), SIDE_CHOICE = WINS.length === 1 && !WINS[0].parts;
 const DEF = {
-  v: 4, // saved-state version (fix() migrates older ones)
+  v: 5, // saved-state version (fix() migrates older ones)
   walls: ROOM.walls.map(() => '#f1eee8'),
   wallTile: ROOM.finish?.wallTile || 'none', // tiles on all walls, or 'none' = paint (walls[] colours)
   floor: FLOORS[0].id,
@@ -69,6 +69,8 @@ const numOr = (v, d, lo = -Infinity, hi = Infinity) => (typeof v === 'number' &&
 function fix(s, ver = s.v) {
   // v2: the garden-door sash moved to the east side; the lamp's chain halved (owner) — saved values give way to the new defaults
   // v3: the secretary got the bookcase's size (45 → 30 deep): a saved position moves 7.5 cm back, so it stays at its wall
+  // v5: the garden door's leaf moved to the west side again (owner) — a saved sash side gives way to the default
+  if ((Number(ver) || 0) < 5) { if (s.window) delete s.window.sashSide; }
   // v4: a laptop lies on the open fall front — a saved closed fall front gives way to the new default (open)
   if ((Number(ver) || 0) < 4) { const L = s.layout?.sekretarzyk; if (L?.joints) delete L.joints.klapa; }
   if ((Number(ver) || 0) < 3) { const L = s.layout?.sekretarzyk; if (L && typeof L.x === 'number' && typeof L.y === 'number') { const r = (L.rot || 0) * Math.PI / 180; L.x -= 7.5 * Math.sin(r); L.y -= 7.5 * Math.cos(r); } }
@@ -934,7 +936,7 @@ panel.innerHTML = [
     <b>Pomieszczenie:</b> ${esc(ROOM.note)}<br>
     <b>Wysokość ${H} cm</b> od gotowej podłogi. Wylewka z ogrzewaniem podłogowym ~${ROOM.screed} cm ponad stropem ze zdjęć — wysokości ze zdjęć przeliczone.<br>
     <b>Strony świata:</b> drzwi balkonowe na północ, jak w pierwszym gabinecie (właściciel); słońce liczone dla tego ustawienia — bezpośrednie słońce wpada tylko latem rano i wieczorem.<br>
-    <b>Drzwi balkonowe:</b> otwór 150 cm w murze (→ 146 po tynku), 62 cm od narożnika zachodniego: skrzydło 90 otwierane od strony filarka przy drzwiach (zawiasy przy nim), 60 stałe od strony narożnika (właściciel); bez progu (surowy parapet 15 cm < wylewka). Szkic sumuje ścianę z oknem do 312 cm, a szerokość pokoju to 318 — właściciel: przyjąć 318 i okno 62 cm od rogu (filarek przy drzwiach 106). Za oknem taras Liderwood jak w pierwszym gabinecie: 2 m głębokości, szerokość 6 m (założenie).<br>
+    <b>Drzwi balkonowe:</b> otwór 150 cm w murze (→ 146 po tynku), 62 cm od narożnika zachodniego: patrząc od środka skrzydło 90 po lewej, otwierane w lewo (zawiasy przy lewej ościeżnicy), 60 stałe po prawej (właściciel); bez progu (surowy parapet 15 cm < wylewka). Szkic sumuje ścianę z oknem do 312 cm, a szerokość pokoju to 318 — właściciel: przyjąć 318 i okno 62 cm od rogu (filarek przy drzwiach 106). Za oknem taras Liderwood jak w pierwszym gabinecie: 2 m głębokości, szerokość 6 m (założenie).<br>
     <b>Drzwi:</b> otwór 94 cm w murze (407 − 313, → 90) w narożniku ze ścianą południową, zawiasy od narożnika, otwierane do pokoju (szkic); te same drzwi Porta co w innych pokojach. Grubości ścian wewnętrznych 25 cm i ściana zachodnia zewnętrzna — założenia.<br>
     <b>Elektryka (ze zdjęć budowy, wysokości liczone po warstwach bloczków ~25 cm i ich długości ~37,5 cm):</b> przy drzwiach, ~16 cm od ościeżnicy, dwie puszki jedna nad drugą — łącznik światła (~128 cm) i termostat ogrzewania podłogowego pod nim (~113 cm), jak w pierwszym gabinecie; na filarku przy oknie łącznik (~113 cm, światło zewnętrzne); potrójne gniazdko nisko na filarku przy oknie; pojedyncze gniazdka nisko na ścianie z drzwiami, południowej i zachodniej. Wysokości ze zdjęć są szacunkowe (±10 cm). Gniazdka można przesuwać. Wypust oświetleniowy na środku sufitu (założenie — na zdjęciu widać tylko rurkę biegnącą od ściany z drzwiami).<br>
     <b>Lampa:</b> Savineo Edison RETRO Loft E27, duża: klosz Ø41,5 cm, czarny metal z białym wnętrzem, korpus z oprawką i kabłąkiem, łańcuch do 90 cm, podsufitka Ø10 × 2, wysokość maks. 135 cm (rysunek sprzedawcy; „35 cm” na rysunku to cała lampa od kabłąka do krawędzi klosza). Zwis ustawiany od 40 do 135 cm; łańcuch skrócony o połowę (właściciel) — zwis 68 cm. Kształt klosza i oprawki z proporcji na zdjęciu.<br>
