@@ -65,8 +65,9 @@ for (const e of ROOM.electrical) if (!e.ceiling && !e.fin) e.h -= ROOM.screed; /
 
 // Furniture layout (drag with the mouse): x, y = base centre on the plan (cm),
 // rot = rotation in degrees (0 = furniture front faces down the plan), elev = mounting height (cm).
-// Owner's layout (exported from the app, 2026-12-29): EKET in the window-side corner of the door wall, the secretary
-// beside it on the door wall with the bookcase next to it, the chair turned towards the open fall front.
+// Owner's layout (exported from the app, 2026-12-30): EKET in the window-side corner of the door wall, the secretary
+// beside it on the door wall with the bookcase next to it, the chair turned towards the open fall front; the PAX on
+// the west wall in the window corner, the KIVIK on the west wall in the south corner.
 export const LAYOUT = [
   // IKEA EKET cabinet 70 × 35 × 70 on wooden legs (combination 393.880.00, 70 × 35 × 80), dark grey, without the
   // doors (owner): open, one shelf; against the window wall in the north-east corner
@@ -83,11 +84,11 @@ export const LAYOUT = [
   // wall next to the secretary
   { id: 'regal', type: 'regal', x: 299, y: 190.5, rot: -90 },
   // IKEA PAX 100 × 37 × 236 wardrobe as in the bedroom (owner), in brown: dark grey frame with BJÖRNESKOGEN walnut
-  // doors (IKEA's PAX / BJÖRNESKOGEN combination); on the south wall in the corner with the west wall — clear of the
-  // room door's swing
-  { id: 'szafa', type: 'pax-100', x: 50, y: 384.5, rot: 180, drzwi: 'bjorneskogen', korpus: 'ciemnoszary' },
-  // IKEA KIVIK 1-seat sofa bed (owner), backrest against the west wall; unfolded it reaches 223 cm into the room
-  { id: 'fotel', type: 'kivik-1-rozkladana', x: 48.5, y: 250, rot: 90 },
+  // doors (IKEA's PAX / BJÖRNESKOGEN combination); on the west wall in the corner with the window wall
+  { id: 'szafa', type: 'pax-100', x: 18.5, y: 50, rot: 90, drzwi: 'bjorneskogen', korpus: 'ciemnoszary', joints: { lewe: 0, prawe: 0 } },
+  // IKEA KIVIK 1-seat sofa bed (owner), backrest against the west wall in the south corner; unfolded it
+  // reaches 223 cm into the room
+  { id: 'fotel', type: 'kivik-1-rozkladana', x: 54.3, y: 358, rot: 90 },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
   // chain halved by the owner (63 → 32 cm)
   { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },

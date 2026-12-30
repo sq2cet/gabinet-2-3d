@@ -18,7 +18,7 @@ sliding glass in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs w
 MARKUS office chair from the first office, the first office's MacBook Pro 16 on the secretary's open fall front, the bedroom's IKEA PAX 100 × 37 × 236 wardrobe in
 brown (dark grey frame, BJÖRNESKOGEN walnut doors), an IKEA KIVIK 1-seat sofa bed that unfolds to 223 cm and a Savineo loft pendant on the ceiling outlet.
 The default layout is the owner's: the EKET in the window-side corner of the door wall, the secretary and the
-bookcase along the door wall, the chair at the open fall front. The PAX stands in the south-west corner, on the south wall; the KIVIK backs onto the west wall and unfolds into the room.
+bookcase along the door wall, the chair at the open fall front. The PAX stands on the west wall in the window corner; the KIVIK backs onto the west wall in the south corner and unfolds into the room.
 
 ## Running locally
 
