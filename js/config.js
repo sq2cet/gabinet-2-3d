@@ -82,6 +82,9 @@ export const LAYOUT = [
   // bookcase with a cabinet in black oak, the same as in the first office (owner: a second one here), on the door
   // wall next to the secretary
   { id: 'regal', type: 'regal', x: 299, y: 190.5, rot: -90 },
+  // IKEA PAX 100 × 37 × 236 wardrobe with mirror doors, the same as in the bedroom (owner), on the south wall in the
+  // corner with the west wall — clear of the room door's swing
+  { id: 'szafa', type: 'pax-100', x: 50, y: 384.5, rot: 180, drzwi: 'lustro' },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
   // chain halved by the owner (63 → 32 cm)
   { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },
