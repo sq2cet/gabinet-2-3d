@@ -7,6 +7,7 @@ import * as krzeslo from './krzeslo.js';
 import * as regal from './regal.js';
 import * as sprzet from './sprzet.js';
 import * as pax from './pax.js';
+import * as kivik from './kivik.js';
 
-export const CATALOG = Object.fromEntries([instalacje, gabinet2, sekretarzyk, krzeslo, regal, sprzet, pax]
+export const CATALOG = Object.fromEntries([instalacje, gabinet2, sekretarzyk, krzeslo, regal, sprzet, pax, kivik]
   .flatMap(m => Object.values(m)).filter(d => d && typeof d === 'object' && d.id && typeof d.build === 'function').map(d => [d.id, d]));

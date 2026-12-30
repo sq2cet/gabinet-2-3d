@@ -15,10 +15,10 @@ photos (switches and the floor-heating thermostat fixed, sockets movable). Furni
 secretary bookcase (the bookcase's size, 100 × 30 × 180; its fall front is a 10 cm box with letter trays, held by two
 slanted supports that swing out of the sides' front edges), a second bookcase with a cabinet as in the first office (black oak; here without the
 sliding glass in the upper niche), an IKEA EKET 70 × 35 × 70 cabinet on legs without doors, the IKEA
-MARKUS office chair from the first office, the first office's MacBook Pro 16 on the secretary's open fall front, the bedroom's IKEA PAX 100 × 37 × 236 wardrobe with
-mirror doors and a Savineo loft pendant on the ceiling outlet.
+MARKUS office chair from the first office, the first office's MacBook Pro 16 on the secretary's open fall front, the bedroom's IKEA PAX 100 × 37 × 236 wardrobe in
+brown (dark grey frame, BJÖRNESKOGEN walnut doors), an IKEA KIVIK 1-seat sofa bed that unfolds to 223 cm and a Savineo loft pendant on the ceiling outlet.
 The default layout is the owner's: the EKET in the window-side corner of the door wall, the secretary and the
-bookcase along the door wall, the chair at the open fall front. The PAX stands in the south-west corner, on the south wall.
+bookcase along the door wall, the chair at the open fall front. The PAX stands in the south-west corner, on the south wall; the KIVIK backs onto the west wall and unfolds into the room.
 
 ## Running locally
 
@@ -135,8 +135,13 @@ assets/taras/           terrace decking textures (Liderwood)
 - IKEA EKET cabinet combination with legs 70 × 35 × 80 (393.880.00): ikea.com/pl (one 70 × 35 × 70 cabinet with one
   shelf, solid birch legs); doors left off at the owner's request; panel thickness and leg inset assumed.
 - IKEA MARKUS office chair: the manufacturer's drawing (as in gabinet-3d).
-- IKEA PAX 100 × 37 × 236 with mirror doors (`js/furniture/pax.js`): the same module as in
-  [sypialnia-3d](https://github.com/sq2cet/sypialnia-3d) (IKEA's page, owner's size).
+- IKEA PAX 100 × 37 × 236 (`js/furniture/pax.js`): the module from
+  [sypialnia-3d](https://github.com/sq2cet/sypialnia-3d), in brown in IKEA's colours (owner): IKEA has no brown frame,
+  so the default is its PAX / BJÖRNESKOGEN combination — dark grey frame, walnut-veneer doors 50 × 229; TONSTAD
+  brown-stained oak doors, a white frame, FARDAL and mirror doors are variants. The veneer grain is procedural.
+- IKEA KIVIK 1-seat sofa bed, Kelinge grey-turquoise (`js/furniture/kivik.js`): IKEA's dimension drawing (90 × 97 × 86,
+  seat 43 high and 60 deep; unfolded 223 long, bed 197 × 90, foot end 28) and product photos; the corduroy is the first
+  office's sofa fabric. Cushion thicknesses and the backrest wedge are assumptions.
 - MacBook Pro 16" M3 (`js/furniture/sprzet.js`, copied from gabinet-3d with the Dell monitor and the keyboard, which stay in the catalog): Apple's specifications. It lies on the secretary's open fall front (`surface: 80`, flush with the EKET top per the owner; `top` = the usable area in front of the carcass); while something lies there the fall front does not close.
 - Savineo Edison RETRO Loft E27 large pendant: the seller's dimension drawing (shade Ø41.5, chain up to 90 cm, canopy
   Ø10 × 2, max 135 cm); the shade profile and the holder housing traced from the product photo.
