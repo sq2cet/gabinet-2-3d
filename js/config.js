@@ -87,8 +87,9 @@ export const LAYOUT = [
   // doors (IKEA's PAX / BJÖRNESKOGEN combination); on the west wall in the corner with the window wall
   { id: 'szafa', type: 'pax-100', x: 18.5, y: 50, rot: 90, drzwi: 'bjorneskogen', korpus: 'ciemnoszary', joints: { lewe: 0, prawe: 0 } },
   // IKEA KIVIK 1-seat sofa bed (owner), backrest against the west wall in the south corner; unfolded it
-  // reaches 223 cm into the room
-  { id: 'fotel', type: 'kivik-1-rozkladana', x: 54.3, y: 358, rot: 90 },
+  // reaches 223 cm into the room. 3 cm clear of the south wall (owner's 358 → 355): flush, the foot block would catch
+  // the socket on that wall while unfolding
+  { id: 'fotel', type: 'kivik-1-rozkladana', x: 54.3, y: 355, rot: 90 },
   // Savineo Edison loft pendant Ø41.5, black, on the ceiling outlet; drop = ceiling → shade rim (cm)
   // chain halved by the owner (63 → 32 cm)
   { id: 'lampa', type: 'savineo-loft-41', x: 157, y: 201.5, rot: 0, drop: 68 },

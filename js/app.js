@@ -38,7 +38,7 @@ const LEAVES = leafList(ROOM); // every openable leaf: { key, kind, label, def }
 const DOORS = ROOM.openings.filter(o => o.type === 'door'), DOORS_IN = DOORS.filter(o => !o.exterior); // panel: interior doors only
 const WINS = ROOM.openings.filter(o => o.type === 'window'), SIDE_CHOICE = WINS.length === 1 && !WINS[0].parts;
 const DEF = {
-  v: 5, // saved-state version (fix() migrates older ones)
+  v: 6, // saved-state version (fix() migrates older ones)
   walls: ROOM.walls.map(() => '#f1eee8'),
   wallTile: ROOM.finish?.wallTile || 'none', // tiles on all walls, or 'none' = paint (walls[] colours)
   floor: FLOORS[0].id,
@@ -69,6 +69,8 @@ const numOr = (v, d, lo = -Infinity, hi = Infinity) => (typeof v === 'number' &&
 function fix(s, ver = s.v) {
   // v2: the garden-door sash moved to the east side; the lamp's chain halved (owner) — saved values give way to the new defaults
   // v3: the secretary got the bookcase's size (45 → 30 deep): a saved position moves 7.5 cm back, so it stays at its wall
+  // v6: the KIVIK moved 3 cm off the south wall so it unfolds past the socket — a saved flush position follows
+  if ((Number(ver) || 0) < 6) { const L = s.layout?.fotel; if (L?.y === 358) L.y = 355; }
   // v5: the garden door's leaf moved to the west side again (owner) — a saved sash side gives way to the default
   if ((Number(ver) || 0) < 5) { if (s.window) delete s.window.sashSide; }
   // v4: a laptop lies on the open fall front — a saved closed fall front gives way to the new default (open)
@@ -946,7 +948,7 @@ panel.innerHTML = [
     <b>Regał z szafką:</b> ten sam co w pierwszym gabinecie (właściciel): czarny dąb, 100 × 30 × 180 cm, dwoje drzwiczek z brązowymi uchwytami i szyldami, w środku dwie półki; wyżej otwarta wnęka z dwiema półkami — bez przesuwanych szyb (właściciel). Stoi na ścianie z drzwiami, między narożnikiem przy oknie a łącznikami.<br>
     <b>Fotel:</b> IKEA MARKUS, Vissle ciemnoszary — ten sam co w pierwszym gabinecie.<br>
     <b>Szafa:</b> IKEA PAX 100 × 37 × 236 jak w sypialni, ale brązowa (właściciel): IKEA nie ma brązowego korpusu PAX, więc jak w jej zestawie PAX / BJÖRNESKOGEN — korpus ciemnoszary i drzwi BJÖRNESKOGEN 50 × 229 w okleinie orzechowej; do wyboru drzwi TONSTAD (bejcowany dąb, brązowe), FARDAL, lustrzane i biały korpus. Usłojenie okleiny generowane. Stoi przy ścianie zachodniej, w narożniku przy oknie (układ właściciela).<br>
-    <b>Fotel rozkładany:</b> IKEA KIVIK 1-osobowa sofa rozkładana, Kelinge szaroturkusowy (194.702.27) — 90 × 97 × 86 cm, siedzisko 43 cm, głębokość siedziska 60; po rozłożeniu 223 cm długości, leże 197 × 90, część w nogach 28 cm (rysunek wymiarowy IKEA). Bez podłokietników, sztruks w szerokie prążki. Rozkładanie (przycisk albo przeciągnięcie przodu): poduszki schodzą, przednia część podstawy wysuwa się na stelażu, między nią a oparciem leży dwuczęściowy materac. Grubości poduszek i klin oparcia — założenia. Oparciem przy ścianie zachodniej, w narożniku przy ścianie południowej (układ właściciela).<br>
+    <b>Fotel rozkładany:</b> IKEA KIVIK 1-osobowa sofa rozkładana, Kelinge szaroturkusowy (194.702.27) — 90 × 97 × 86 cm, siedzisko 43 cm, głębokość siedziska 60; po rozłożeniu 223 cm długości, leże 197 × 90, część w nogach 28 cm (rysunek wymiarowy IKEA). Bez podłokietników, sztruks w szerokie prążki. Rozkładanie (przycisk albo przeciągnięcie przodu): poduszki schodzą, przednia część podstawy wysuwa się na stelażu, między nią a oparciem leży dwuczęściowy materac. Grubości poduszek i klin oparcia — założenia. Oparciem przy ścianie zachodniej, w narożniku przy ścianie południowej (układ właściciela), 3 cm od niej — dosunięty do ściany zahaczałby przy rozkładaniu o gniazdko.<br>
     <b>Laptop:</b> MacBook Pro 16" z pierwszego gabinetu, na otwartej klapie sekretarzyka (blat 80 cm — równo z EKET); dopóki na niej leży, klapa się nie zamyka.<br>
     <b>Podłoga, drzwi, kolory:</b> te same wybory co w pierwszym gabinecie — panele winylowe Quick-Step Liv i Fuse, drzwi Porta, paleta ścian, kolory drzwi i podłóg.</div>
     <button class="chip" id="reset-all">Przywróć wszystkie ustawienia</button>`, false),
